@@ -1,0 +1,45 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  background: #0a0f1c;
+  color: white;
+}
+
+/* 🌌 Animated Glow Background */
+body {
+  background: radial-gradient(circle at top, #0b1220, #020617);
+}
+
+/* floating glow */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  filter: blur(120px);
+  z-index: 0;
+}
+
+body::before {
+  background: rgba(0,255,136,0.15);
+  top: 10%;
+  left: 10%;
+  animation: float 8s infinite ease-in-out;
+}
+
+body::after {
+  background: rgba(0,194,255,0.12);
+  bottom: 10%;
+  right: 10%;
+  animation: float 10s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(30px); }
+  100% { transform: translateY(0px); }
+}
